@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+
+{% block title %}Order Confirmed - ClothStore{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-sm border-0">
+                <div class="card-body text-center py-5">
+                    <div class="mb-4">
+                        <i class="fas fa-check-circle text-success" style="font-size: 4rem;"></i>
+                    </div>
+                    
+                    <h2 class="mb-3">Order Confirmed!</h2>
+                    <p class="text-muted fs-5 mb-4">
+                        Thank you for your order. Your order has been successfully placed.
+                    </p>
+                    
+                    <div class="bg-light p-4 rounded mb-4">
+                        <h5>Order Number</h5>
+                        <p class="fs-6 fw-bold text-primary">{{ order.order_number }}</p>
+                    </div>
+                    
+                    <div class="row text-center mb-4">
+                        <div class="col-md-6 mb-3">
+                            <h6>Order Date</h6>
+                            <p>{{ order.created_at|date:"M d, Y H:i" }}</p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <h6>Status</h6>
+                            <p>
+                                <span class="badge bg-warning">{{ order.get_status_display }}</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <h5 class="mt-5 mb-3">Shipping To</h5>
+                    <div class="text-start bg-light p-3 rounded mb-4">
+                        <p>
+                            <strong>{{ order.full_name }}</strong><br>
+                            {{ order.address }}<br>
+                            {{ order.city }}, {{ order.postal_code }}<br>
+                            {{ order.country }}<br>
+                            <br>
+                            <strong>Email:</strong> {{ order.email }}<br>
+                            <strong>Phone:</strong> {{ order.phone }}
+                        </p>
+                    </div>
+
+                    <h5 class="mt-4 mb-3">Order Items</h5>
+                    <div class="table-responsive mb-4">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Qty</th>
+                                    <th>Price</th>
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for item in order.items.all %}
+                                    <tr>
+                                        <td class="text-start">{{ item.product.name }}</td>
+                                        <td>{{ item.quantity }}</td>
+                                        <td>${{ item.price }}</td>
+                                        <td>${{ item.get_total_price }}</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="bg-light p-3 rounded mb-4">
+                        <div class="d-flex justify-content-between">
+                            <strong>Total Amount:</strong>
+                            <strong class="h5">${{ order.total_price }}</strong>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle"></i> 
+                        A confirmation email has been sent to <strong>{{ order.email }}</strong>
+                    </div>
+
+                    <div class="mt-4">
+                        <a href="{% url 'orders:order_history' %}" class="btn btn-primary me-2">
+                            <i class="fas fa-history"></i> View All Orders
+                        </a>
+                        <a href="{% url 'products:home' %}" class="btn btn-outline-primary">
+                            Continue Shopping
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
